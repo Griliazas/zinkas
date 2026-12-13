@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://dloty5kin1qic" path="res://player/Pink_Monster_Idle_4.png" id="3_t7and"]
 [ext_resource type="Texture2D" uid="uid://c3q7228uyb0yu" path="res://player/Pink_Monster_Jump_8.png" id="4_ruw3y"]
 [ext_resource type="Texture2D" uid="uid://dfpo5yjw7qjfw" path="res://player/Pink_Monster_Walk_6.png" id="5_7182s"]
+[ext_resource type="Texture2D" uid="uid://dlssa2fqgmqf4" path="res://player/Pink_Monster_Walk+Attack_6.png" id="7_7182s"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1kc1q"]
 size = Vector2(15, 26)
@@ -73,6 +74,10 @@ region = Rect2(128, 0, 32, 32)
 [sub_resource type="AtlasTexture" id="AtlasTexture_ev5b2"]
 atlas = ExtResource("5_7182s")
 region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1id6j"]
+atlas = ExtResource("7_7182s")
+region = Rect2(32, 0, 32, 32)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_4msxo"]
 animations = [{
@@ -146,6 +151,14 @@ animations = [{
 "loop": 1,
 "name": &"walk",
 "speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1id6j")
+}],
+"loop": 1,
+"name": &"wall",
+"speed": 5.0
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4msxo"]
@@ -166,7 +179,7 @@ shape = SubResource("RectangleShape2D_1kc1q")
 position = Vector2(1, 0)
 scale = Vector2(3, 3)
 sprite_frames = SubResource("SpriteFrames_4msxo")
-animation = &"jump"
+animation = &"wall"
 
 [node name="ground" type="StaticBody2D" parent="." unique_id=428883224]
 position = Vector2(575, 564)
@@ -224,5 +237,37 @@ scale = Vector2(6.7891273, 0.20725438)
 texture = ExtResource("3_4msxo")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="platform3" unique_id=1962889135]
+position = Vector2(0, -1)
+shape = SubResource("RectangleShape2D_4msxo")
+
+[node name="wall" type="StaticBody2D" parent="." unique_id=1787300503]
+position = Vector2(925.00006, 207.00002)
+rotation = 1.5707964
+scale = Vector2(0.3, 0.952)
+
+[node name="Sprite2D" type="Sprite2D" parent="wall" unique_id=695883760]
+modulate = Color(0.9028058, 0.65509784, 1, 1)
+self_modulate = Color(0.8350386, 0.5503229, 1, 1)
+position = Vector2(0, -1)
+scale = Vector2(6.7891273, 0.20725438)
+texture = ExtResource("3_4msxo")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="wall" unique_id=1415320845]
+position = Vector2(0, -1)
+shape = SubResource("RectangleShape2D_4msxo")
+
+[node name="wall2" type="StaticBody2D" parent="." unique_id=1054885665]
+position = Vector2(1132, 272)
+rotation = 1.5707964
+scale = Vector2(0.3, 0.952)
+
+[node name="Sprite2D" type="Sprite2D" parent="wall2" unique_id=1707035730]
+modulate = Color(0.9028058, 0.65509784, 1, 1)
+self_modulate = Color(0.8350386, 0.5503229, 1, 1)
+position = Vector2(0, -1)
+scale = Vector2(6.7891273, 0.20725438)
+texture = ExtResource("3_4msxo")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="wall2" unique_id=1588297129]
 position = Vector2(0, -1)
 shape = SubResource("RectangleShape2D_4msxo")
