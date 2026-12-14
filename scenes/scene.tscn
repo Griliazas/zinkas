@@ -179,7 +179,7 @@ shape = SubResource("RectangleShape2D_1kc1q")
 position = Vector2(1, 0)
 scale = Vector2(3, 3)
 sprite_frames = SubResource("SpriteFrames_4msxo")
-animation = &"wall"
+animation = &"idle"
 
 [node name="ground" type="StaticBody2D" parent="." unique_id=428883224]
 position = Vector2(575, 564)
